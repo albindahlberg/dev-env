@@ -17,7 +17,7 @@ code.
    what it imports, and who imports it. A change can fit neatly into a
    module that is already the wrong shape; judge the module, not only
    the diff. Done when you can state each touched module's concern in one
-   sentence, taken from the spec's Interface section when it pins one. A
+   sentence, taken from the spec's `## Interface` when it pins one. A
    module whose concern you can't state in one sentence is a hit.
 3. **Run the change and deletion tests** from [SKILL.md](SKILL.md) on
    each touched module. Every caller, config or doc outside the owner that

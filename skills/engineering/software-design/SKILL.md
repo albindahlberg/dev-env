@@ -51,7 +51,7 @@ Pick the branch for the work in hand:
 
 ## Steps
 
-When the work comes with a pinned interface (a spec slice's Interface section),
+When the work comes with a pinned interface (a spec's `## Interface`),
 build behind it exactly; one that turns out wrong goes back to the plan
 rather than being redrawn mid-build.
 

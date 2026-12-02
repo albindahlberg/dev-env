@@ -31,7 +31,7 @@ interface and leaves the implementation to the builder.
      to anything that might.
    - Show them side by side via `show-me` with an opinionated
      recommendation, a hybrid when parts combine well.
-4. **Pin the winner** as the slice's interface: the owning module, the
+4. **Pin the winner** in the spec's `## Interface`: the owning module, the
    concern it owns in one sentence and its allowed importers, the
    signatures with one call site, the types crossing the interface,
    invariants and ordering, error modes, and which module absorbs each hard case
@@ -41,7 +41,7 @@ interface and leaves the implementation to the builder.
    Write one sentence describing it from the caller's side; a sentence
    that needs "and" or caveats sends it back to step 3. A new layer's
    interface differs from the one below it, or the layer goes. A module
-   the slice changes only inside still gets its concern pinned, so the
+   the change touches only inside still gets its concern pinned, so the
    change test runs on it too.
 
 Done when every added or changed interface is pinned and the reason it

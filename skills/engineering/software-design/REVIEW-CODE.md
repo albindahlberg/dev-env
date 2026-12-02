@@ -10,8 +10,8 @@ the builder's reasoning; judge the code.
 2. **Run every flag** under `## Naming and documentation` and
    `## Readability` in [RED-FLAGS.md](RED-FLAGS.md), and every flag in
    [NAMING.md](NAMING.md), against every changed function, type and file.
-3. **With a spec** (a slice in a spec file, or an issue: `gh issue view N`),
-   read it. Check the code matches its Interface section: a mismatch is a hit citing the interface
+3. **With a spec** (a spec file, or an issue: `gh issue view N`),
+   read it. Check the code matches its `## Interface`: a mismatch is a hit citing the interface
    element.
 
 Done when every flag, and with a spec every interface element, is marked

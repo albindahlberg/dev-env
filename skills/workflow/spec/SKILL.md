@@ -6,8 +6,10 @@ description: 'Spec a Jira ticket: read the ticket and the codebase, grill the us
 # Spec
 
 Input: a Jira key (from `intent` or written by a colleague). Output: the
-ticket's description replaced by a spec that a colleague can review and a
-fresh agent can build as a PR stack, with no design decision left open.
+ticket's description replaced by a technical spec that a colleague can
+review and a fresh agent can build from, with no design decision left open.
+It says what to build, not how to sequence the work: slicing into PRs is
+`build`'s job.
 
 A spec is strategic: it solves the ticket and leaves the design better for
 the next change. It pins every module interface the change adds or
@@ -34,7 +36,7 @@ the source of truth.
      module judged fit to build on, or the prefactor it needs first, with
      the red flags and co-change evidence.
    - **Open decisions** - which module interfaces the change adds or
-     changes, which module owns each, data flow, how to slice it. Each
+     changes, which module owns each, data flow. Each
      with the real options, the tradeoff between them (complexity,
      performance, risk, migration effort, how hard to reverse), and your
      recommended answer.
@@ -53,8 +55,8 @@ the source of truth.
       be specced. Problem space, no solutions.
    2. **Flagged risks.**
    3. **Design health** - per touched module: build on it as is, or a
-      prefactor slice first.
-   4. **Investment** - how much of the stack improves the design versus
+      prefactor first.
+   4. **Investment** - how much of the change improves the design versus
       delivering the ticket.
    5. **Module interfaces** - run `software-design`'s Planning step 3
       (design it twice) for each added or changed interface; each sketch
@@ -65,7 +67,7 @@ the source of truth.
       preview as answers land; then pin the winner per Planning step 4.
       Settle error modes and hard cases here, so `## Tests` only restates
       what was decided.
-   6. **Slicing and the rest.**
+   6. **The rest.**
 
    Record each resolved decision that meets domain-modeling's ADR bar as
    an ADR, and rejected alternatives below that bar in `## Decision`, each
@@ -84,29 +86,19 @@ the source of truth.
    ## Problem        <!-- the ticket's own text, kept, plus what the grill added -->
    ## Decision       <!-- chosen design, tradeoffs it accepts, rejected options -->
    ## Overview       <!-- the smallest visual of what changes -->
-   ## Slices
-   ### 1. <what works after it merges>
-   #### Interface    <!-- owned concern, allowed importers, pinned interface, test interfaces -->
-   #### Tests        <!-- key scenarios -->
-   ### 2. ...
+   ## Interface      <!-- per added or changed interface: owned concern, allowed importers, pinned interface, test interfaces -->
+   ## Tests          <!-- key scenarios per test interface -->
    ## Out of scope   <!-- drop if empty -->
    ## Open questions <!-- drop if empty -->
    ```
 
-   - **Slices** - small incremental changes, one PR each, together one PR
-     stack that solves the ticket. Each is coherent and green on its own.
-     Prefer vertical slices, a narrow path through every layer, so each
-     interface is reviewed with its caller. A wide mechanical refactor
-     goes expand–contract: add the new form, migrate callers in batches,
-     remove the old. One linear order: prefactor slices first, dependents
-     after what they need, riskier independent slices lower. One slice is
-     fine for a small change. Title each with what works after it merges:
-     `Admin skapar startfrågor per basagent`, not `Lägg till agent_id`.
-   - **Interface** - per slice, from `software-design`'s Planning step 4:
-     the owning module, its concern, allowed importers (including modules
-     the slice changes only inside), the pinned interface, and the
-     interfaces tests go through.
-   - **Tests** - per slice, the scenarios that matter most, grouped by
+   - **Prefactors** - a module judged unfit to build on gets its
+     prefactor in `## Decision`, as a design change, not a step.
+   - **Interface** - per added or changed interface, from
+     `software-design`'s Planning step 4: the owning module, its concern,
+     allowed importers (including modules the change touches only inside),
+     the pinned interface, and the interfaces tests go through.
+   - **Tests** - the scenarios that matter most, grouped by
      test interface: the situation and what a caller sees. Main path
      first, then the edge cases the interface pins. Behaviour, not test
      names or code. `build` adds whatever else the implementation needs.
@@ -115,14 +107,13 @@ the source of truth.
      blocks and tables go in as they are; Mermaid is published as an
      image per step 5.
 
-   Open the draft in the `show-me` preview; in chat give only the slice
-   list. Iterate on feedback, re-running the preview, until the user says
+   Open the draft in the `show-me` preview. Iterate on feedback, re-running the preview, until the user says
    to publish.
 
 4. **Commit decisions** - in the decisions worktree, commit the ADR and
    glossary changes (per `commit`), push the branch, then
-   `git worktree remove <dir>` so `build` can check it out as the bottom
-   of the stack. Link the ADRs by path in `## Decision`.
+   `git worktree remove <dir>` so `build` can check it out as the base of
+   its work. Link the ADRs by path in `## Decision`.
 
 5. **Publish** - replace the ticket description with the spec, through
    the Atlassian MCP (`acli` can't embed images):
@@ -140,19 +131,17 @@ the source of truth.
    A later change edits `.scratch/<KEY>/spec.md` and publishes again the
    same way.
 
-6. **Hand off** - the ticket link and the slice list; the user pings a
+6. **Hand off** - the ticket link; the user pings a
    colleague for review when they want one. The next step is
    `/build <KEY>`.
 
 ## Re-spec a blocked ticket
 
-When `build` stopped on a slice, read its report first; it says what
-broke. Grill only the decisions it reopens. Check out the existing
+When `build` stopped, read its report first; it says what broke. Grill only the decisions it reopens. Check out the existing
 decisions branch (`git fetch origin docs/<KEY>-decisions`, then
 `git worktree add <dir> docs/<KEY>-decisions`, no `-b`) and record
-changes there. Edit unshipped slices in the spec, add new ones above the
-shipped ones, keep shipped ones as they are, renumber, push, remove the
-worktree, and publish again.
+changes there. Edit the spec, push, remove the worktree, and publish
+again; `build` re-plans the unshipped work.
 
 ## Grilling
 

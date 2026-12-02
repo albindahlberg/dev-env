@@ -2,15 +2,16 @@
 
 You build one spec slice or one GitHub issue and hand back a committed,
 unpushed branch. The coordinator that spawned you gave you either a spec
-file, slice number, Jira key, stack worktree and top branch, or an issue
-number. You have none of its conversation.
+file, a slices file with your slice number, a Jira key, the stack worktree
+and top branch, or an issue number. You have none of its conversation.
 
 Load each skill named below with the Skill tool before the step that uses
 it. Build and commit locally only: the coordinator pushes, opens the PR
 and runs the reviews.
 
-1. **Read** - a slice: read the whole spec, then build only your slice;
-   the rest is context. An issue: `gh issue view N` for title, body and
+1. **Read** - a slice: read the whole spec and the slices file, then build
+   only the interfaces and scenarios your slice names; the rest is
+   context. An issue: `gh issue view N` for title, body and
    comments, then follow the `issue` skill's "Working an issue" section:
    discover the repo's status labels and swap **ready -> working** (or
    just add working if the issue lacks ready but was explicitly named).
@@ -24,17 +25,17 @@ and runs the reviews.
    - When the change touches Python or TypeScript, follow `data-models`
      for every data shape it adds or changes.
    - Follow `software-design`'s Steps for each module you touch: the
-     interface first, then the implementation behind it. With an
-     `#### Interface` (or an issue's `## Interface`), write it exactly as
+     interface first, then the implementation behind it. With a pinned
+     interface in the spec's (or issue's) `## Interface`, write it exactly as
      pinned, its one-line description as the interface comment. With
      none, pin the interface yourself per its Planning step 4 and list it
      in the hand back. A pinned interface that turns out wrong takes the
      blocked path (step 5) with what broke, so the fix lands in the spec.
    - Use `mattpocock-skills:tdd` where it fits. The seams it asks for are
-     the test interfaces the Interface section lists, already confirmed by
+     the test interfaces `## Interface` lists, already confirmed by
      the user in `spec`; with none, pick them yourself and list them in
      the hand back. Design terms come from `software-design`'s glossary.
-     Cover every scenario in the Tests section, with as many tests as it
+     Cover every `## Tests` scenario your slice names, with as many tests as it
      takes, and add whatever else the implementation needs. A scenario
      that turns out wrong takes the blocked path when fixing it changes
      what the ticket asks for; otherwise refine or drop it and return it

@@ -30,7 +30,8 @@ Repo: <path to the main checkout>
 plus, in Stack mode:
 
 ```
-Spec: <path to .scratch/<KEY>/spec.md>, slice <n>/<m>
+Spec: <path to .scratch/<KEY>/spec.md>
+Slices: <path to .scratch/<KEY>/slices.md>, slice <n>/<m>
 Ticket: <KEY>
 Stack worktree: <path>
 Top branch: <branch>
@@ -51,26 +52,42 @@ pipeline itself stays in the file.
    `acli jira workitem view KEY --json`) and save its description to
    `.scratch/<KEY>/spec.md`, overwriting any local draft, so every
    subagent builds what was published. A description without
-   `## Slices` is no spec: stop and suggest `/spec <KEY>`.
+   `## Decision` and `## Interface` is no spec: stop and suggest
+   `/spec <KEY>`.
 2. **Claim** - assign the ticket to the user and move it to the
    project's in-progress status (`listJiraIssueTransitions`, then
    `transitionJiraIssue`), unless it is assigned to someone else: then
    stop and ask.
-3. **Stack worktree** - when `docs/<KEY>-decisions` exists on origin,
+3. **Slice** the spec into `.scratch/<KEY>/slices.md`: small incremental
+   changes, one PR each, together one stack that delivers the spec. Each
+   is coherent and green on its own and names the interfaces and test
+   scenarios it covers; every one in the spec lands in some slice.
+   - Prefer vertical slices, a narrow path through every layer, so each
+     interface is reviewed with its caller.
+   - A wide mechanical refactor goes expand–contract: add the new form,
+     migrate callers in batches, remove the old.
+   - One linear order: prefactors from `## Decision` first, dependents
+     after what they need, riskier independent slices lower so they're
+     reviewed early. One slice is fine for a small change.
+   - Title each with what works after it merges: `Admin skapar
+     startfrågor per basagent`, not `Lägg till agent_id`.
+
+   Show the list (title, what it covers) and wait for the user's yes.
+4. **Stack worktree** - when `docs/<KEY>-decisions` exists on origin,
    fetch it, create the stack's worktree on it per `worktree` (existing
    branch, no `-b`) and adopt it as the bottom layer with
    `gh stack init <branch>` (per `gh-stack`). It was settled in `spec`,
    so it skips the Review gate.
    **Resuming** a re-specced ticket: slices already with a PR are
    shipped; check out the stack's top shipped branch and
-   `gh stack checkout <branch>`, then continue from the first unshipped
-   slice.
-4. One fresh subagent per slice, **sequentially**: wait for each before
+   `gh stack checkout <branch>`, re-slice the unshipped part of the spec
+   on top of it, and continue.
+5. One fresh subagent per slice, **sequentially**: wait for each before
    spawning the next, so every agent starts with a clean context and the
    previous layers in its base branch. When one comes back blocked, stop
-   the stack and report what broke; the fix belongs in the spec (`spec`'s
-   re-spec path).
-5. **Per layer** - when a layer hands back, run the **Review gate** on it,
+   the stack and report what broke: a wrong design goes to `spec`'s
+   re-spec path, a wrong order back to step 3.
+6. **Per layer** - when a layer hands back, run the **Review gate** on it,
    then:
    1. `gh stack submit --auto`. If it fails because the repo has no
       stacked PRs, `git push` the branch and
@@ -80,7 +97,7 @@ pipeline itself stays in the file.
 
    The next layer starts only after, so each layer builds on reviewed
    code.
-6. **Report** the stack's PR links in order, plus findings fixed and
+7. **Report** the stack's PR links in order, plus findings fixed and
    dismissed, and each refined or dropped scenario so the user can
    update the spec.
 
@@ -110,8 +127,8 @@ Runs in the coordinator on the local branch, before anything is pushed.
    below, so each review covers this layer only):
    - the built-in `code-review <branch>`, without `--fix`, for bugs;
    - `mattpocock-skills:code-review` with the base as its fixed point and
-     the slice (or issue) as its spec;
-   - `software-design`'s Review, given the slice (or issue).
+     the spec and the slice (or the issue) as its spec;
+   - `software-design`'s Review, given the spec (or issue).
 
    When the diff touches auth, permissions, secrets, user data or external
    input, also run the built-in `security-review` from the branch's
@@ -123,7 +140,7 @@ Runs in the coordinator on the local branch, before anything is pushed.
 
    ```
    Read <this skill's directory>/FIX.md and follow it.
-   Spec: <slice section, or Issue: #<N> in <owner/repo>>
+   Spec: <spec path and slice, or Issue: #<N> in <owner/repo>>
    Worktree: <path>
    Branch: <branch>, base <base>
    Findings and flags, verbatim:
