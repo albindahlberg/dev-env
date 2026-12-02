@@ -66,16 +66,16 @@ Anything else the subagent needs goes on a final `Context:` line.
      what one covers, list it as an **amend** with what has to change.
    - The rest of the spec becomes new slices on top: small incremental
      changes, one PR each, each coherent and green on its own, each
-     naming the interfaces and `## Tests` scenarios it covers. Every one
+     naming the interfaces and test scenarios it covers. Every one
      in the spec lands in some slice.
    - Prefer vertical slices, a narrow path through every layer, so each
      interface is reviewed with its caller. A wide mechanical refactor
      goes expand–contract: add the new form, migrate callers in batches,
      remove the old.
-   - One linear order: prefactors from `## Decision` first, dependents
+   - One linear order: prefactors from `## Solution` first, dependents
      after what they need, riskier independent slices lower so they're
      reviewed early. One slice is fine for a small change.
-   - Each `### ADR` and `### Glossary` entry in `## Decision` lands in the
+   - Each `### ADR` and `### Glossary` entry in `## Solution` lands in the
      slice whose code it concerns, the bottom new slice by default.
    - Each slice gets its branch name per `worktree`, without the key, and
      its title as the final PR title per `pr`, in English, saying what

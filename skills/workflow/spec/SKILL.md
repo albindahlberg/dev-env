@@ -76,50 +76,55 @@ Jira operations go through the Atlassian MCP. `getJiraIssue` and
       (per `data-models`), and a `diff` of an existing interface or flow.
       End with a table comparing the options and your recommendation.
       Re-run the preview as answers land; then pin the winner per Planning
-      step 4. Settle error modes and hard cases here, so `## Tests` only
-      restates what was decided.
+      step 4. Settle error modes and hard cases here, so the test scenarios
+      only restate what was decided.
    6. **The rest.**
 
    Domain-modeling's ADR bar and glossary rules decide what is recorded,
    but nothing is written to the repo here: each decision goes in
-   `## Decision`, and `build` writes the ADR and glossary files. If the
+   `## Solution`, and `build` writes the ADR and glossary files. If the
    grill shows the intent holds more than one independent behaviour, stop
    and propose splitting it into separate intents (per `intent`) instead
    of speccing both.
 
 3. **Write** - once the tree is empty, write `.scratch/<KEY>/spec.md` in
-   English, whatever the intent's language. Headings are exactly these,
-   in English, since `build` and reviewers find sections by them; human
-   part first so a reviewer can stop after `## Decision`:
+   English, whatever the intent's language. Size it to the change: a
+   reviewer reads it in a minute or two, so every line earns its place
+   and a section with nothing new is dropped. Headings are exactly these,
+   in English and in this order, since `build` and reviewers find sections
+   by them; only `## Solution` is required:
 
    ```md
    # Spec
 
-   ## Problem        <!-- only what the grill added to the intent; drop if nothing -->
-   ## Decision       <!-- chosen design, tradeoffs it accepts, rejected options -->
-   ## Overview       <!-- the smallest visual of what changes -->
-   ## Interface      <!-- per added or changed interface: owned concern, allowed importers, pinned interface, test interfaces -->
-   ## Tests          <!-- key scenarios per test interface -->
-   ## Out of scope   <!-- drop if empty -->
-   ## Open questions <!-- drop if empty -->
+   ## Problem        <!-- only what the grill added to the intent -->
+   ## Solution       <!-- the chosen design and what it accepts -->
+   ## Interface      <!-- what added or changed interfaces look like -->
+   ## Tests          <!-- key scenarios, when not already in Solution -->
+   ## Out of scope
+   ## Open questions
    ```
 
-   - **Decision** - the chosen design and the tradeoffs it accepts;
-     rejected options, each with the tradeoff that ruled it out; a module
-     judged unfit to build on gets its prefactor here, as a design change,
-     not a step. A decision that meets the ADR bar is a `### ADR: <title>`
-     subsection in domain-modeling's ADR format; new or changed terms go in
-     a `### Glossary` subsection in its glossary format.
-   - **Interface** - per added or changed interface, from
-     `software-design`'s Planning step 4: the owning module, its concern,
-     allowed importers (including modules the change touches only inside),
-     the pinned interface, and the interfaces tests go through.
-   - **Tests** - the scenarios that matter most, grouped by test
-     interface: the situation and what a caller sees. Main path first,
-     then the edge cases the interface pins. Behaviour, not test names or
-     code. `build` adds whatever else the implementation needs.
+   - **Problem** - a sentence or two the intent doesn't already say.
+   - **Solution** - the chosen design in a short paragraph and the
+     tradeoff it accepts. A rejected option gets one line with what ruled
+     it out, only when a reviewer would ask about it. A module judged
+     unfit to build on gets its prefactor here, as a design change, not a
+     step. A decision that meets domain-modeling's ADR bar is a
+     `### ADR: <title>` subsection in its ADR format; new or changed terms
+     go in a `### Glossary` subsection in its glossary format.
+   - **Interface** - a `diff` of the signatures and call sites the change
+     adds or alters, each labelled with its file. Only when the change
+     adds a module or moves a boundary: the owning module, its concern,
+     its allowed importers and the interfaces tests go through, from
+     `software-design`'s Planning step 4.
+   - **Tests** - the scenarios that matter most as a situation → what a
+     caller sees table, main path first, then the edge cases the
+     interface pins. Behaviour, not test names or code. A small change
+     puts the table in `## Solution` and drops this section. `build` adds
+     whatever else the implementation needs.
    - **Visuals** - call the Skill tool for `show-me` and use its smallest
-     fitting shape wherever it reads faster than prose. Trees, `diff`
+     fitting shape only where it reads faster than prose. Trees, `diff`
      blocks and tables go in as they are; Mermaid is published as an
      image per step 4.
 

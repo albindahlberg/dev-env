@@ -10,7 +10,7 @@ it. Build and commit locally only: the coordinator pushes, opens the PR
 and runs the reviews.
 
 1. **Read** the whole spec and the slices file, then build only what your
-   slice names: its interfaces, its `## Tests` scenarios, its ADR and
+   slice names: its interfaces, its test scenarios, its ADR and
    glossary entries, or, for an amend, the change it lists. The rest is
    context.
 2. **Branch** - work in the stack worktree by path. A new slice: check
@@ -30,13 +30,13 @@ and runs the reviews.
      back. A pinned interface that turns out wrong takes the blocked path
      with what broke, so the fix lands in the spec.
    - Use `mattpocock-skills:tdd` (Codex: `tdd`) where it fits. The seams
-     it asks for are the test interfaces `## Interface` lists; with none,
-     pick them yourself and list them in the hand back. Design terms come
-     from `software-design`'s glossary, domain terms from the repo's.
-     Cover every scenario your slice names, with as many tests as it
-     takes, and add whatever else the implementation needs. A scenario
-     that turns out wrong takes the blocked path when fixing it changes
-     what the intent asks for; otherwise refine or drop it and hand it
+     it asks for are the test interfaces `## Interface` lists, or the
+     interfaces it pins; with none, pick them yourself and list them in
+     the hand back. Design terms come from `software-design`'s glossary,
+     domain terms from the repo's. Cover every scenario your slice names,
+     with as many tests as it takes, and add whatever else the
+     implementation needs. A scenario that turns out wrong takes the
+     blocked path when fixing it changes what the intent asks for; otherwise refine or drop it and hand it
      back with why. Each test pins one behaviour a caller relies on,
      using the real implementation behind the interface; a fake stands in
      only for a dependency the module doesn't own (network, vendor,
