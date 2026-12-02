@@ -1,68 +1,64 @@
 ---
 name: intent
-description: 'Capture a problem as an intent: grill the originator on the problem space (no solutions), then file it as a GitHub issue that becomes the parent for spec sub-issues. Stage 1 (Plan) of the AI-native SDLC. Use when the user has an idea, request, or problem to write up before any design. Trigger: "intent", "write an intent", "capture this idea", or /intent.'
+description: 'Capture a problem as one or more Jira tickets: grill the originator on the problem space (no solutions), then file each single bug or behaviour as a loose ticket that `spec` picks up. Use when the user has an idea, request, or problem to write up before any design, or a larger piece of work to break into tickets. Trigger: "intent", "write an intent", "capture this idea", or /intent.'
 ---
 
 # Intent
 
-Stage 1 of intent -> spec -> build. Output: one issue whose body is the intent,
-a proto-spec in the originator's own terms: what is wanted, why, and under
-which constraints. One intent becomes one PR stack, so it scopes one change.
-Next stage is the `spec` skill.
+Output: Jira tickets, each one bug or one behaviour, complete on its own,
+describing the problem loosely enough that a colleague can pick it up.
+Design belongs to `spec`, which takes one ticket at a time.
 
-The intent is also where `spec`'s strategic design starts: where this area
-already hurts, and what is likely to follow, tell `spec` how much design
-investment the change deserves.
+1. **Grill** - per [Grilling](#grilling), as an analyst, on the problem
+   space only: what can't be done today, who hurts, what better looks
+   like, constraints and what's out of scope. If an answer proposes a
+   solution, record the need behind it and park the solution for `spec`.
+   Look up facts (existing tickets, code, docs) yourself; ask the user
+   only for decisions and context they alone have.
 
-1. **Grill** - call the Skill tool for `skewer` (grilling via the
-   AskUserQuestion picker), asking as an analyst: scope, users,
-   constraints, success. The design tree is limited to these five
-   sections:
-   - **Problem** - what can't be done today, who hurts, how much, in the
-     words of the people who hurt. Include known pain: what keeps breaking
-     here, or is slow or risky to change. Class names, constants, data
-     paths, branches and files belong to `spec`.
-   - **Proposed outcome** - what better looks like, observable; a task
-     list (`- [ ]`), one box per outcome.
-   - **Affected users and systems** - people, teams, services, repos.
-   - **Constraints** - must/must-not (security, data, compliance), plus
-     what's out of scope. Mark each out-of-scope item that's likely needed
-     later as **later**; `spec` sizes module interfaces for those.
-   - **Open questions** - what's still unknown about the problem; fine to
-     leave some.
+   Work the tree breadth-first. When it shows more than one independent
+   bug or behaviour, each becomes its own ticket; settle the split with the
+   user before drafting.
 
-   Problem space only. If an answer proposes a solution, record the need
-   behind it as an outcome or constraint and park the solution for `spec`.
-   Look up facts (existing issues, code, docs, co-change history behind a
-   known pain) yourself; only ask the user for decisions and context they
-   alone have.
-
-2. **Confirm** - draft the body to about 250 words, a 30-second read; over
-   budget, cut mechanism and solution detail first. Call the Skill tool for
-   `show-me` and add a visual wherever it reads faster than prose: today's
-   workflow, the users and systems involved, where the pain sits, or the
-   user's experience before and after. Visuals show the problem. Show the draft in
-   the `show-me` preview, the same Markdown and Mermaid the issue body
-   will use, and let the originator correct anything misread;
-   wait for an explicit yes.
-
-3. **File** - per the `issue` skill's writing rules (duplicate search),
-   with this body structure:
+2. **Confirm** - draft each ticket in the project's language (Swedish
+   unless the project's tickets say otherwise), about 100 words, a
+   15-second read:
 
    ```md
    ## Problem
-   ## Proposed outcome
-   ## Affected users and systems
-   ## Constraints
-   ## Open questions
+   ## Önskat utfall
+   ## Begränsningar      <!-- incl. out of scope; drop if empty -->
+   ## Öppna frågor       <!-- drop if empty -->
    ```
 
-   Title: what the intent wants, as a short imperative, with no prefix:
-   `Switch the webapp to the production Keycloak client`, not `Staff can't
-   sign in on dev`. Name the goal, not its mechanism; the body holds the
-   problem. Label it `intent`.
+   Title: what the ticket wants, as a short imperative naming the goal,
+   not its mechanism: `Byt webbappen till Keycloak-klienten för
+   produktion`. Show the drafts in the `show-me` preview and wait for an
+   explicit yes.
 
-4. **Hand off** - report the issue link; the next step is `/spec #N`.
+3. **File** - the Jira project comes from the user, or `AGENTS.md` /
+   `CLAUDE.md`. Search for duplicates first (JQL `text ~`), then create
+   each ticket with the Atlassian MCP (`createJiraIssue`, markdown body),
+   or `acli jira workitem create -p KEY -t Story -s "<title>"
+   --description-file <file>` without the MCP. Issue type is the
+   project's story type unless the user says bug or task. Several tickets
+   from one grill go under the epic the user names, if any.
 
-The body always states the current intent. Later narrowing or pivots are
-scope changes, edited in per the `issue` skill.
+4. **Hand off** - list the ticket links; the next step is `/spec KEY-123`
+   per ticket.
+
+## Grilling
+
+Call the Skill tool for `mattpocock-skills:grilling` (Codex: `grill-me`)
+and ask each round through the **AskUserQuestion** picker instead of a
+text block:
+
+- One frontier decision per `questions` entry; `header` a topic of at
+  most 12 characters; the full question with its context.
+- 2-4 mutually exclusive `options`, your recommendation first with
+  "(Recommended)" in its label and the tradeoff in each `description`.
+  Never add your own "Other".
+- More than 4 questions in a round: several calls, still one round.
+- A question that doesn't reduce to 2-4 concrete options is asked as
+  plain text. No picker (Codex): numbered plain-text questions, each with
+  a recommended answer.
