@@ -12,7 +12,6 @@ if   [[ -f justfile || -f Justfile || -f .justfile ]]; then
 elif [[ -f Taskfile.yml || -f Taskfile.yaml || -f taskfile.yml || -f taskfile.yaml ]]; then
   tool=task;  picks=$(task --list-all --json | jq -r '.tasks[].name' | fz)
 elif [[ -f Makefile || -f makefile || -f GNUmakefile ]]; then
-  # ponytail: greps literal targets only, skips dot-targets and pattern rules
   tool=make;  picks=$(make -pRrq : 2>/dev/null | awk -F: '/^[a-zA-Z0-9][^$#\/\t=%]*:([^=]|$)/{print $1}' | grep -vxE '[Mm]akefile|GNUmakefile' | sort -u | fz)
 else
   echo "no justfile/Taskfile/Makefile in $PWD"; read -rp 'press enter to close' _; exit 1

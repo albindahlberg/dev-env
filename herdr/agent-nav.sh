@@ -33,5 +33,4 @@ sel=$(
           --prompt='agent> ' --height=100% --reverse
 ) || exit 0
 
-# ponytail: rows have exactly one tab; strip from it to recover the pane_id
 herdr agent focus "${sel%%$'\t'*}"

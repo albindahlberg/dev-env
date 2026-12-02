@@ -7,7 +7,6 @@ set -euo pipefail
 
 sid=${CLAUDE_CODE_SESSION_ID:-default}
 f=/tmp/show-me/$sid.md
-# ponytail: hashed port can collide between two sessions; that preview then fails to start
 port=$((8422 + $(printf %s "$sid" | cksum | cut -d' ' -f1) % 500))
 u=http://localhost:$port/
 

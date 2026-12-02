@@ -5,8 +5,8 @@
   short paragraph or a few bullets, rarely more. Leave out edge cases,
   related mechanisms, history and future plans unless asked. I'll ask a
   follow-up if I want more.
-- No explanatory comments in code, charts or config, `ponytail:` ones
-  included, unless asked. Say the why in the reply, commit or PR instead.
+- No explanatory comments in code, charts or config unless asked. Say the
+  why in the reply, commit or PR instead.
 - Name booleans as the condition they hold, `is`/`has` first: `isOpen`,
   `hasHistory`, not `open` or `history`. Follow the language's casing
   (`is_open` in Python).
