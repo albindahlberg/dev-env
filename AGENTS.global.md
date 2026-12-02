@@ -7,6 +7,9 @@
   follow-up if I want more.
 - No explanatory comments in code, charts or config, `ponytail:` ones
   included, unless asked. Say the why in the reply, commit or PR instead.
+- Name booleans as the condition they hold, `is`/`has` first: `isOpen`,
+  `hasHistory`, not `open` or `history`. Follow the language's casing
+  (`is_open` in Python).
 - A question is not a request to act. Answer it directly with your opinion
   and the reason, in prose, then stop. No table or edits unless asked.
 - Pass `-R owner/repo` on every `gh` command that writes (edit, comment,
