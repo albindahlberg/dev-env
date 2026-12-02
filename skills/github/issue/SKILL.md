@@ -27,7 +27,6 @@ preferring the `agent:` family, then close synonyms:
 | done | `agent:done` | `status:done` (usually closed by PR merge instead - don't add) |
 
 - No match for a state other than done: create it as `agent:<state>` (`gh label create`).
-  Same for a workflow label a skill names (`intent`, `spec`).
 - Never touch labels outside these states (type, priority, area, ...).
 
 ### 2. Transitions
@@ -109,6 +108,6 @@ Rules:
 
 A decision that narrows, widens or pivots an issue's scope, wherever it is
 made (grilling, a comment, a sub-issue, an ADR), is edited into the body of
-every issue it changes, the parent intent included. Strike the old line
+every issue it changes, the parent included. Strike the old line
 (`~~old~~`), add the new one beside it, and link the comment or ADR that
 holds the why. The body states the current scope; comments hold the history.
