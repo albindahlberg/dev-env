@@ -1,6 +1,6 @@
 ---
 name: build
-description: 'Build a spec from a Jira ticket as a PR stack, one PR per slice, or implement GitHub issues in parallel, each in its own worktree with a draft PR. Use when asked to implement, build, fix, or pick up a Jira key or issue numbers (e.g. "build KAI-123", "build #45 and #46").'
+description: 'Build an intent's spec as a PR stack, one PR per slice, or implement GitHub issues in parallel, each in its own worktree with a draft PR. Use when asked to implement, build, fix, or pick up an intent's Jira key or issue numbers (e.g. "build KAI-123", "build #45 and #46").'
 ---
 
 # Build
@@ -33,7 +33,7 @@ plus, in Stack mode:
 ```
 Spec: <path to .scratch/<KEY>/spec.md>
 Slices: <path to .scratch/<KEY>/slices.md>, slice <n>/<m>
-Ticket: <KEY>
+Intent: <KEY>
 Stack worktree: <path>
 Top branch: <branch>
 ```
@@ -49,13 +49,13 @@ pipeline itself stays in the file.
 
 ## Stack mode
 
-1. **Read** the ticket with the Atlassian MCP `getJiraIssue` (or
+1. **Read** the intent with the Atlassian MCP `getJiraIssue` (or
    `acli jira workitem view KEY --json`) and save its whole description,
    intent and spec, to `.scratch/<KEY>/spec.md`, overwriting any local
    draft, so every subagent builds what was published. A description
    without a `# Spec` section is an intent only: stop and suggest
    `/spec <KEY>`.
-2. **Claim** - assign the ticket to the user and move it to the
+2. **Claim** - assign the intent to the user and move it to the
    project's in-progress status (`listJiraIssueTransitions`, then
    `transitionJiraIssue`), unless it is assigned to someone else: then
    stop and ask.
@@ -94,7 +94,7 @@ pipeline itself stays in the file.
       stacked PRs, `git push` the branch and
       `gh pr create --draft --base <layer below>` instead.
    2. `gh pr edit` the layer's title and body per `pr`, linking the
-      ticket, with the judgement flags and scenario changes in Notes.
+      intent, with the judgement flags and scenario changes in Notes.
 
    The next layer starts only after, so each layer builds on reviewed
    code.

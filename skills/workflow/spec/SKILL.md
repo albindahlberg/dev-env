@@ -1,6 +1,6 @@
 ---
 name: spec
-description: 'Spec an intent: read the intent in a Jira ticket and the codebase, grill the user on the problem until it can be specced, then on flagged risks and open design decisions (recording ADRs and glossary terms), draft the spec locally, iterate on it, and append it to the ticket below the intent, ready for `build`. Trigger: "spec", "spec KAI-123", "write the spec for", or /spec.'
+description: 'Spec an intent: read the intent in a Jira ticket and the codebase, grill the user on the problem until it can be specced, then on flagged risks and open design decisions (recording ADRs and glossary terms), draft the spec locally, iterate on it, and append it below the intent, ready for `build`. Trigger: "spec", "spec KAI-123", "write the spec for", or /spec.'
 ---
 
 # Spec
@@ -20,8 +20,8 @@ The draft lives at `.scratch/<KEY>/spec.md` in the repo (add `.scratch/`
 to `.git/info/exclude` when it isn't ignored). After publishing, Jira is
 the source of truth.
 
-1. **Research** - before asking anything, read the intent, the ticket's
-   comments, parent and linked tickets (Atlassian MCP `getJiraIssue`, or
+1. **Research** - before asking anything, read the intent, its comments,
+   parent and linked intents (Atlassian MCP `getJiraIssue`, or
    `acli jira workitem view KEY --json`), `CLAUDE.md` / `AGENTS.md`, the
    glossary (`GLOSSARY.md`, or the file the repo uses, such as
    `CONTEXT.md`), existing ADRs, and the code the change touches
@@ -115,7 +115,7 @@ the source of truth.
    `git worktree remove <dir>` so `build` can check it out as the base of
    its work. Link the ADRs by path in `## Decision`.
 
-5. **Publish** - append the spec to the ticket description, through the
+5. **Publish** - append the spec below the intent, through the
    Atlassian MCP (`acli` can't embed images). Everything above the spec
    (the intent and any other text) stays exactly as it is:
    1. Render each Mermaid block to PNG:
@@ -136,7 +136,7 @@ the source of truth.
    A later change edits `.scratch/<KEY>/spec.md` and publishes again the
    same way, replacing only the spec part.
 
-6. **Hand off** - the ticket link; the user pings a colleague for review
+6. **Hand off** - the intent's link; the user pings a colleague for review
    when they want one. The next step is `/build <KEY>`.
 
 ## Re-spec

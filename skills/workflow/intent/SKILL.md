@@ -15,7 +15,7 @@ which takes one intent at a time and appends its spec below it.
    space only: what can't be done today, who hurts, what better looks
    like, constraints and what's out of scope. If an answer proposes a
    solution, record the need behind it and park the solution for `spec`.
-   Look up facts (existing tickets, code, docs) yourself; ask the user
+   Look up facts (existing intents, code, docs) yourself; ask the user
    only for decisions and context they alone have.
 
    Work the tree breadth-first. When it shows more than one independent
@@ -23,7 +23,7 @@ which takes one intent at a time and appends its spec below it.
    user before drafting.
 
 2. **Confirm** - draft each intent in the project's language (Swedish
-   unless the project's tickets say otherwise), about 100 words, a
+   unless the project's intents say otherwise), about 100 words, a
    15-second read:
 
    ```md
@@ -43,11 +43,11 @@ which takes one intent at a time and appends its spec below it.
    each intent as a ticket with the Atlassian MCP (`createJiraIssue`, markdown body),
    or `acli jira workitem create -p KEY -t Story -s "<title>"
    --description-file <file>` without the MCP. Issue type is the
-   project's story type unless the user says bug or task. Several tickets
+   project's story type unless the user says bug or task. Several intents
    from one grill go under the epic the user names, if any.
 
-4. **Hand off** - list the ticket links; the next step is `/spec KEY-123`
-   per ticket.
+4. **Hand off** - list the intents' links; the next step is
+   `/spec KEY-123` per intent.
 
 ## Grilling
 
