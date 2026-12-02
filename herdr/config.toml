@@ -115,7 +115,7 @@ height = "20%"
 key = "prefix+i"
 type = "popup"
 command = '$(dirname "$(readlink ~/.config/herdr/config.toml)")/open-intent.sh || read -r'
-description = "open the PR's intent issue in browser"
+description = "open the PR's Jira ticket or intent issue in browser"
 width = "60%"
 height = "20%"
 
