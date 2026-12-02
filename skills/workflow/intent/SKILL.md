@@ -22,9 +22,8 @@ which takes one intent at a time and appends its spec below it.
    bug or behaviour, each becomes its own intent; settle the split with the
    user before drafting.
 
-2. **Confirm** - draft each intent in the project's language (Swedish
-   unless the project's intents say otherwise), about 100 words, a
-   15-second read:
+2. **Confirm** - draft each intent in the language the project's recent
+   tickets use (Swedish in KAI), about 100 words, a 15-second read:
 
    ```md
    ## Problem
@@ -39,19 +38,23 @@ which takes one intent at a time and appends its spec below it.
    explicit yes.
 
 3. **File** - the Jira project comes from the user, or `AGENTS.md` /
-   `CLAUDE.md`. Search for duplicates first (JQL `text ~`), then file
-   each intent as a ticket with the Atlassian MCP (`createJiraIssue`, markdown body),
-   or `acli jira workitem create -p KEY -t Story -s "<title>"
-   --description-file <file>` without the MCP. Issue type is the
-   project's story type unless the user says bug or task. Several intents
-   from one grill go under the epic the user names, if any.
+   `CLAUDE.md`. Search for duplicates first (`searchJiraIssuesUsingJql`,
+   `text ~`). When a ticket already covers the same problem, show it and
+   ask whether to append the intent to it, file a new one linked to it,
+   or skip; recommend one, and never edit an existing ticket without a
+   yes. Otherwise file each intent with the Atlassian MCP
+   (`createJiraIssue`, markdown body), or `acli jira workitem create -p KEY
+   -t Story -s "<title>" --description-file <file>` without the MCP.
+   Issue type is the project's story type unless the user says bug or
+   task. Several intents from one grill go under the epic the user names,
+   if any.
 
 4. **Hand off** - list the intents' links; the next step is
    `/spec KEY-123` per intent.
 
 ## Grilling
 
-Call the Skill tool for `mattpocock-skills:grilling` (Codex: `grill-me`)
+Call the Skill tool for `mattpocock-skills:grilling` (Codex: `grilling`)
 and ask each round through the **AskUserQuestion** picker instead of a
 text block:
 

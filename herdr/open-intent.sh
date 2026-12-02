@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-key=$( { git branch --show-current; gh pr view --json title --jq .title 2>/dev/null || true; } \
+key=$( { basename "$PWD"; git branch --show-current; gh pr view --json title --jq .title 2>/dev/null || true; } \
   | grep -oiE '\b[A-Z][A-Z0-9]+-[0-9]+\b' | head -1 | tr '[:lower:]' '[:upper:]' || true)
 if [ -n "$key" ]; then
   acli jira workitem view "$key" --web

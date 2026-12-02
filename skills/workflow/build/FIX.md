@@ -1,17 +1,17 @@
 # Fix review findings
 
-You fix review findings on a local, unpushed branch. The coordinator gave
-you the worktree, the branch, the spec slice or issue number and every
-finding and flag verbatim. You have none of its conversation and none of
-the review's.
+You fix review findings on one slice's branch. The coordinator gave you
+the spec file, the slices file with the slice number, the stack worktree,
+the branch and its base, and every finding and flag verbatim. You have
+none of its conversation and none of the review's.
 
-Fix and commit locally only: no push, no PR edits, no label changes.
+Fix and commit locally only: no push, no PR edits.
 
-1. Read the slice (or `gh issue view N`) and the diff against the base the
-   coordinator named.
+1. Read the spec, your slice in the slices file, and
+   `git diff <base>...<branch>`.
 2. Fix each code-review and security finding, each unmet scenario and
-   each **mechanical** flag, inside the modules the branch
-   already touches. Dismiss one only if it is wrong.
+   each **mechanical** flag, inside the modules the branch already
+   touches. Dismiss one only if it is wrong.
 3. Conform the code to any Interface mismatch. One you can't conform
    without changing the interface is blocking.
 4. Leave **judgement** flags as they are.

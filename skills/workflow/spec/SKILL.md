@@ -1,13 +1,13 @@
 ---
 name: spec
-description: 'Spec an intent: read the intent in a Jira ticket and the codebase, grill the user on the problem until it can be specced, then on flagged risks and open design decisions (recording ADRs and glossary terms), draft the spec locally, iterate on it, and append it below the intent, ready for `build`. Trigger: "spec", "spec KAI-123", "write the spec for", or /spec.'
+description: 'Spec an intent: read the intent in a Jira ticket and the codebase, grill the user on the problem until it can be specced, then on flagged risks and open design decisions, draft the spec locally, iterate on it, and publish it below the intent, ready for `build`. Rerunning replaces the published spec. Trigger: "spec", "spec KAI-123", "write the spec for", or /spec.'
 ---
 
 # Spec
 
 An **intent** describes a problem; a **spec** is a technical solution to
 it. Input: a Jira key whose description holds the intent (from `intent`
-or written by a colleague). Output: a spec appended below the intent,
+or written by a colleague). Output: a `# Spec` section below the intent,
 which a colleague can review and a fresh agent can build from, with no
 design decision left open. It says what to build, not how to sequence the
 work: slicing into PRs is `build`'s job.
@@ -16,20 +16,30 @@ A spec is strategic: it solves the intent's problem and leaves the design
 better for the next change. It pins every module interface the change
 adds or changes, and leaves each module's implementation to `build`.
 
-The draft lives at `.scratch/<KEY>/spec.md` in the repo (add `.scratch/`
-to `.git/info/exclude` when it isn't ignored). After publishing, Jira is
-the source of truth.
+Jira is the source of truth. `.scratch/<KEY>/` in the repo is a local
+cache (add `.scratch/` to `.git/info/exclude` when it isn't ignored);
+every run rebuilds it from Jira. Running `spec` again on the same key
+replaces the published `# Spec` and nothing else.
 
-1. **Research** - before asking anything, read the intent, its comments,
-   parent and linked intents (Atlassian MCP `getJiraIssue`, or
-   `acli jira workitem view KEY --json`), `CLAUDE.md` / `AGENTS.md`, the
-   glossary (`GLOSSARY.md`, or the file the repo uses, such as
-   `CONTEXT.md`), existing ADRs, and the code the change touches
-   (sub-agents for broad sweeps). Run `software-design`'s Planning steps
-   1–2 (owner, ground check). List, for the grill:
+Jira operations go through the Atlassian MCP. `getJiraIssue` and
+`editJiraIssue` are direct tools; anything else (`getContentFormatGuide`,
+`uploadAttachmentToJiraIssue`) is found with `discover` and run with
+`executeRead` / `executeWrite`, passing `cloudId` (from
+`getAccessibleAtlassianResources`) as a top-level argument.
+
+1. **Research** - before asking anything, read the ticket with
+   `getJiraIssue` (`responseContentFormat: markdown`), its comments,
+   parent and linked tickets, `CLAUDE.md` / `AGENTS.md`, the glossary
+   (`GLOSSARY.md`, or the file the repo uses, such as `CONTEXT.md`),
+   existing ADRs, and the code the change touches (sub-agents for broad
+   sweeps). Split the description at a `# Spec` heading: above is the
+   intent, below is an earlier spec. Save an earlier spec to
+   `.scratch/<KEY>/spec.md`, overwriting any local copy, and treat it and
+   comments after it as review feedback to grill on. Run
+   `software-design`'s Planning steps 1–2 (owner, ground check). List,
+   for the grill:
    - **Problem gaps** - what the intent leaves unclear about who hurts,
-     what better looks like, and the constraints. An intent that is only
-     a title has many; a detailed one may have none.
+     what better looks like, and the constraints.
    - **Flagged risks** - conflicts with repo conventions, security, or
      existing ADRs; plus risky or ambiguous calls.
    - **Design health** - each touched module's concern in one sentence
@@ -44,13 +54,10 @@ the source of truth.
    Done when every touched module has a design-health verdict and every
    open decision its options, tradeoffs and a recommended answer.
 
-2. **Grill** - first create the decisions worktree:
-   `git worktree add <dir> -b docs/<KEY>-decisions`, `<dir>` placed and
-   named per `worktree`. Every ADR and glossary edit from here on is
-   written there. Call the Skill tool for `mattpocock-skills:grilling`
-   and `mattpocock-skills:domain-modeling` (Codex: `grill-me`), asking
-   through the picker per [Grilling](#grilling). Seed the design tree in
-   this order, so the problem is settled before the design:
+2. **Grill** - call the Skill tool for `mattpocock-skills:grilling` and
+   `mattpocock-skills:domain-modeling` (Codex: `grilling` and
+   `domain-modeling`), asking per [Grilling](#grilling). Seed the design
+   tree in this order, so the problem is settled before the design:
    1. **Problem** - only the gaps, and only until the technical parts can
       be specced. Problem space, no solutions.
    2. **Flagged risks.**
@@ -58,27 +65,32 @@ the source of truth.
       prefactor first.
    4. **Investment** - how much of the change improves the design versus
       solving the problem.
-   5. **Module interfaces** - run `software-design`'s Planning step 3
-      (design it twice) for each added or changed interface; each sketch
-      set is one question. Before asking it, open the `show-me` preview
-      with one section per option: the interface, one call site, what it
-      hides, what it buys and costs, the module shape before and after,
-      and a table comparing them with your recommendation. Re-run the
-      preview as answers land; then pin the winner per Planning step 4.
-      Settle error modes and hard cases here, so `## Tests` only restates
-      what was decided.
+   5. **Module interfaces** - run `software-design`'s Planning step 3 for
+      each added or changed interface: at least two genuinely different
+      designs, three when the design space is wide; each set is one
+      question. Before asking it, open the `show-me` preview with one
+      section per option: the interface, one call site, what it hides,
+      what it buys and costs, and the module shape before and after, plus
+      whichever of these the option changes: a before/after dependency
+      graph of the modules it touches, the data shapes it adds or changes
+      (per `data-models`), and a `diff` of an existing interface or flow.
+      End with a table comparing the options and your recommendation.
+      Re-run the preview as answers land; then pin the winner per Planning
+      step 4. Settle error modes and hard cases here, so `## Tests` only
+      restates what was decided.
    6. **The rest.**
 
-   Record each resolved decision that meets domain-modeling's ADR bar as
-   an ADR, and rejected alternatives below that bar in `## Decision`, each
-   with the tradeoff that ruled it out; new terms go in the glossary, as
-   you go. If the grill shows the intent holds more than one independent
-   behaviour, stop and propose splitting it into separate intents (per
-   `intent`) instead of speccing both.
+   Domain-modeling's ADR bar and glossary rules decide what is recorded,
+   but nothing is written to the repo here: each decision goes in
+   `## Decision`, and `build` writes the ADR and glossary files. If the
+   grill shows the intent holds more than one independent behaviour, stop
+   and propose splitting it into separate intents (per `intent`) instead
+   of speccing both.
 
 3. **Write** - once the tree is empty, write `.scratch/<KEY>/spec.md` in
-   the intent's language, human part first so a reviewer can stop after
-   `## Decision`:
+   English, whatever the intent's language. Headings are exactly these,
+   in English, since `build` and reviewers find sections by them; human
+   part first so a reviewer can stop after `## Decision`:
 
    ```md
    # Spec
@@ -92,8 +104,12 @@ the source of truth.
    ## Open questions <!-- drop if empty -->
    ```
 
-   - **Prefactors** - a module judged unfit to build on gets its
-     prefactor in `## Decision`, as a design change, not a step.
+   - **Decision** - the chosen design and the tradeoffs it accepts;
+     rejected options, each with the tradeoff that ruled it out; a module
+     judged unfit to build on gets its prefactor here, as a design change,
+     not a step. A decision that meets the ADR bar is a `### ADR: <title>`
+     subsection in domain-modeling's ADR format; new or changed terms go in
+     a `### Glossary` subsection in its glossary format.
    - **Interface** - per added or changed interface, from
      `software-design`'s Planning step 4: the owning module, its concern,
      allowed importers (including modules the change touches only inside),
@@ -105,48 +121,39 @@ the source of truth.
    - **Visuals** - call the Skill tool for `show-me` and use its smallest
      fitting shape wherever it reads faster than prose. Trees, `diff`
      blocks and tables go in as they are; Mermaid is published as an
-     image per step 5.
+     image per step 4.
 
    Open the draft in the `show-me` preview. Iterate on feedback,
    re-running the preview, until the user says to publish.
 
-4. **Commit decisions** - in the decisions worktree, commit the ADR and
-   glossary changes (per `commit`), push the branch, then
-   `git worktree remove <dir>` so `build` can check it out as the base of
-   its work. Link the ADRs by path in `## Decision`.
-
-5. **Publish** - append the spec below the intent, through the
-   Atlassian MCP (`acli` can't embed images). Everything above the spec
-   (the intent and any other text) stays exactly as it is:
+4. **Publish** - write the spec below the intent. Everything above
+   `# Spec` stays as it is:
    1. Render each Mermaid block to PNG:
-      `npx -y @mermaid-js/mermaid-cli -i <block>.mmd -o .scratch/<KEY>/<name>.png`.
-   2. Upload each with `uploadAttachmentToJiraIssue`, phase 1 only, to
-      get its file id.
-   3. Convert the spec to HTML per the guide from `getContentFormatGuide`
-      for `editJiraIssue`. Each Mermaid block becomes its image as a
-      media node, followed by an expand titled `Diagramkälla` holding the
-      Mermaid source, so agents read the source.
-   4. Read the current description with `getJiraIssue`
-      (`responseContentFormat: html`). Keep everything before an existing
+      `npx -y @mermaid-js/mermaid-cli -i <name>.mmd -o .scratch/<KEY>/<name>.png`.
+   2. Upload each PNG with `uploadAttachmentToJiraIssue`, following the
+      steps its result gives, and keep the id it returns for inline
+      embedding. An attachment from an earlier publish with the same file
+      name is replaced, not duplicated.
+   3. Convert the spec to HTML per `getContentFormatGuide` for
+      `editJiraIssue`. Each Mermaid block becomes its image, followed by
+      an expand titled `Diagram source` holding the Mermaid source, so
+      agents read the source.
+   4. Read the description with `getJiraIssue`
+      (`responseContentFormat: html`). Keep everything before the first
       `# Spec` heading (all of it when there is none), then a horizontal
-      rule, then the spec. Write it back with `editJiraIssue`
-      (`contentFormat: html`), read it again, and check the text above the
-      spec is unchanged and every section and image is there.
+      rule, then the spec; with an earlier spec, the old rule and spec
+      are dropped. Write it back with `editJiraIssue`
+      (`contentFormat: html`), read it again, and check the intent's words
+      and headings are still there (Jira may reformat markup) and every
+      section and image of the spec is present exactly once.
 
-   A later change edits `.scratch/<KEY>/spec.md` and publishes again the
-   same way, replacing only the spec part.
-
-6. **Hand off** - the intent's link; the user pings a colleague for review
-   when they want one. The next step is `/build <KEY>`.
+5. **Hand off** - the intent's link. The next step is `/build <KEY>`.
 
 ## Re-spec
 
-When `build` stopped, read its report first; it says what broke. Grill
-only the decisions it reopens. Check out the existing decisions branch
-(`git fetch origin docs/<KEY>-decisions`, then
-`git worktree add <dir> docs/<KEY>-decisions`, no `-b`) and record
-changes there. Edit the spec, push, remove the worktree, and publish
-again; `build` re-plans the unshipped work.
+When `build` stopped, read its report first; it says what broke. Run the
+steps again, grilling only the decisions it reopens, and publish; `build`
+re-plans the unshipped work.
 
 ## Grilling
 

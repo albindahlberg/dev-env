@@ -1,7 +1,7 @@
 # Planning
 
 Planning is where strategic design is cheapest: an interface fixed here is
-an issue edit, the same fix after build is a refactor. A plan pins the
+a spec edit, the same fix after build is a refactor. A plan pins the
 interface and leaves the implementation to the builder.
 
 1. **Find the owner** of each concern the change touches, per
