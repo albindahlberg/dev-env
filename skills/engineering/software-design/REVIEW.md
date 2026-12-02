@@ -12,8 +12,9 @@ reasoning that produced it.
      whole: what each exposes, who imports what, where rules live, and
      the repo's boundary rules.
    - [REVIEW-CODE.md](REVIEW-CODE.md): the changed code: naming,
-     documentation, readability and, with a spec, its interface and
-     requirement IDs.
+     documentation, readability and, with a spec, its pinned interface.
+     Requirements are the spec review's job (in `build`,
+     `mattpocock-skills:code-review`).
 
    Leave out the builder's plan and reasoning. Each gets this prompt,
    filled in:

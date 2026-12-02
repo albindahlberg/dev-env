@@ -27,9 +27,11 @@ and runs the reviews.
      yourself per its Planning step 4 and list it in the hand back. A
      pinned interface that turns out wrong takes the blocked path (step 5)
      with what broke, so the fix lands in the spec.
-   - Use `mattpocock-skills:tdd` where it fits. Tests go through the
-     interfaces `## Interface` lists for them; with no `## Interface`,
-     pick them yourself and list them in the hand back. Cover every
+   - Use `mattpocock-skills:tdd` where it fits. The seams it asks for
+     are the test interfaces `## Interface` lists, already confirmed by
+     the user in `spec`; with no `## Interface`, pick them yourself and
+     list them in the hand back. Design terms come from
+     `software-design`'s glossary. Cover every
      scenario in `## Tests`, with as many tests as it takes, and add
      whatever else the implementation needs. A scenario that turns out
      wrong takes the blocked path when fixing it changes a requirement;
