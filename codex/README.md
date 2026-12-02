@@ -12,10 +12,12 @@ Excluded (machine-local / secret): `config.toml.bak-*`, `history.jsonl`,
 The category is a repo-side grouping only; the
 symlinks here stay flat.
 
-Codex-only skills (`caveman`, `grill-me`, `tdd`) are real dirs in `skills/`
-here, not in the shared tree: Claude gets tdd/grilling from the mattpocock
-marketplace plugin, so a shared copy would duplicate it. `~/.codex/skills/synced`
-is Codex's cloud-synced skill cache and stays machine-local.
+Codex-only skills are real dirs in `skills/` here, not in the shared tree:
+`caveman`, plus pinned copies of Matt Pocock's `grilling`, `domain-modeling`,
+`code-review` and `tdd` (mattpocock-skills 1.3.1, MIT, `LICENSE` in each),
+which Claude gets from the marketplace plugin. Re-copy them from the plugin
+cache when it updates. `~/.codex/skills/synced` is Codex's cloud-synced skill
+cache and stays machine-local.
 
 `hooks/secret-guard.sh` symlinks into `../hooks/` (also shared with `claude/`).
 `hooks/mlflow-codex-notify.sh` is codex-only (no `claude/` equivalent — Claude
@@ -26,7 +28,8 @@ instead), so it stays here rather than in the shared `../hooks/` dir.
 MCP servers, model/auth settings) per machine, so `install.sh` only copies it
 in if `~/.codex/config.toml` doesn't exist yet. It deliberately omits
 machine-specific bits (project trust list, MCP server keys, notify hooks) —
-add those locally after seeding.
+add those locally after seeding. The Atlassian remote MCP is seeded; run
+`codex mcp login atlassian` once per machine.
 
 `hooks.json` is seeded the same way (herdr and other integrations append to
 it). It registers `secret-guard.sh` and the herdr hook; `install.sh` warns

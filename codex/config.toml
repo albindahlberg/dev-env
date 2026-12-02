@@ -9,3 +9,6 @@ status_line = ["model-with-reasoning", "context-used", "current-dir", "context-w
 
 [features]
 hooks = true
+
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v2/mcp"
