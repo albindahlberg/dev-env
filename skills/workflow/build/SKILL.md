@@ -1,14 +1,15 @@
 ---
 name: build
-description: 'Build a specced Jira ticket as a PR stack, one PR per slice, or implement GitHub issues in parallel, each in its own worktree with a draft PR. Use when asked to implement, build, fix, or pick up a Jira key or issue numbers (e.g. "build KAI-123", "build #45 and #46").'
+description: 'Build a spec from a Jira ticket as a PR stack, one PR per slice, or implement GitHub issues in parallel, each in its own worktree with a draft PR. Use when asked to implement, build, fix, or pick up a Jira key or issue numbers (e.g. "build KAI-123", "build #45 and #46").'
 ---
 
 # Build
 
 Two inputs:
 
-- **A Jira key** (`KAI-123`) whose description is a spec from `spec`:
-  built as one PR stack, see **Stack mode**.
+- **A Jira key** (`KAI-123`) whose description holds an intent and the
+  spec `spec` appended below it: built as one PR stack, see
+  **Stack mode**.
 - **GitHub issue numbers**: one subagent per issue, in parallel, see
   **Issue mode**.
 
@@ -49,10 +50,10 @@ pipeline itself stays in the file.
 ## Stack mode
 
 1. **Read** the ticket with the Atlassian MCP `getJiraIssue` (or
-   `acli jira workitem view KEY --json`) and save its description to
-   `.scratch/<KEY>/spec.md`, overwriting any local draft, so every
-   subagent builds what was published. A description without
-   `## Decision` and `## Interface` is no spec: stop and suggest
+   `acli jira workitem view KEY --json`) and save its whole description,
+   intent and spec, to `.scratch/<KEY>/spec.md`, overwriting any local
+   draft, so every subagent builds what was published. A description
+   without a `# Spec` section is an intent only: stop and suggest
    `/spec <KEY>`.
 2. **Claim** - assign the ticket to the user and move it to the
    project's in-progress status (`listJiraIssueTransitions`, then
@@ -78,7 +79,7 @@ pipeline itself stays in the file.
    branch, no `-b`) and adopt it as the bottom layer with
    `gh stack init <branch>` (per `gh-stack`). It was settled in `spec`,
    so it skips the Review gate.
-   **Resuming** a re-specced ticket: slices already with a PR are
+   **Resuming** after a re-spec: slices already with a PR are
    shipped; check out the stack's top shipped branch and
    `gh stack checkout <branch>`, re-slice the unshipped part of the spec
    on top of it, and continue.

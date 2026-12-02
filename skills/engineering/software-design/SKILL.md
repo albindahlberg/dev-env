@@ -35,7 +35,7 @@ Use these terms exactly; each names one thing.
 - **Leak**: a concern's details (a format, a constant, a call order, a
   rule) known outside its owner, so a change to it lands there too.
 - **The change test**: name the likely changes to a concern (from the
-  spec, the ticket's out-of-scope items, the repo's history). Each touches only
+  intent and spec, their out-of-scope items, the repo's history). Each touches only
   the owner; one that touches more means the concern leaked or was split
   too fine.
 - **The deletion test**: imagine deleting a module. If the complexity
@@ -85,7 +85,7 @@ rather than being redrawn mid-build.
 - **One public entry.** Callers import a module through its public entry
   (`__init__.py`, `index.ts`, or the repo's equivalent); everything else
   is private and free to change.
-- **Intent-shaped interfaces.** Public functions name what the caller wants
+- **Goal-shaped interfaces.** Public functions name what the caller wants
   (`add_member()`, `send()`, `rename()`) and enforce the module's own rules,
   so every caller gets them for free.
 - **Make the safe path the only path.** Security and correctness inputs

@@ -1,13 +1,15 @@
 ---
 name: intent
-description: 'Capture a problem as one or more Jira tickets: grill the originator on the problem space (no solutions), then file each single bug or behaviour as a loose ticket that `spec` picks up. Use when the user has an idea, request, or problem to write up before any design, or a larger piece of work to break into tickets. Trigger: "intent", "write an intent", "capture this idea", or /intent.'
+description: 'Capture a problem as one or more intents: grill the originator on the problem space (no solutions), then file each single bug or behaviour as a loose intent in a Jira ticket that `spec` picks up. Use when the user has an idea, request, or problem to write up before any design, or a larger piece of work to break into intents. Trigger: "intent", "write an intent", "capture this idea", or /intent.'
 ---
 
 # Intent
 
-Output: Jira tickets, each one bug or one behaviour, complete on its own,
-describing the problem loosely enough that a colleague can pick it up.
-Design belongs to `spec`, which takes one ticket at a time.
+An **intent** describes a problem; a **spec** is a technical solution to
+it. Output: intents, each filed as a Jira ticket's description, each one
+bug or one behaviour, complete on its own, describing the problem loosely
+enough that a colleague can pick it up. The solution belongs to `spec`,
+which takes one intent at a time and appends its spec below it.
 
 1. **Grill** - per [Grilling](#grilling), as an analyst, on the problem
    space only: what can't be done today, who hurts, what better looks
@@ -17,10 +19,10 @@ Design belongs to `spec`, which takes one ticket at a time.
    only for decisions and context they alone have.
 
    Work the tree breadth-first. When it shows more than one independent
-   bug or behaviour, each becomes its own ticket; settle the split with the
+   bug or behaviour, each becomes its own intent; settle the split with the
    user before drafting.
 
-2. **Confirm** - draft each ticket in the project's language (Swedish
+2. **Confirm** - draft each intent in the project's language (Swedish
    unless the project's tickets say otherwise), about 100 words, a
    15-second read:
 
@@ -31,14 +33,14 @@ Design belongs to `spec`, which takes one ticket at a time.
    ## Öppna frågor       <!-- drop if empty -->
    ```
 
-   Title: what the ticket wants, as a short imperative naming the goal,
+   Title: what the intent wants, as a short imperative naming the goal,
    not its mechanism: `Byt webbappen till Keycloak-klienten för
    produktion`. Show the drafts in the `show-me` preview and wait for an
    explicit yes.
 
 3. **File** - the Jira project comes from the user, or `AGENTS.md` /
-   `CLAUDE.md`. Search for duplicates first (JQL `text ~`), then create
-   each ticket with the Atlassian MCP (`createJiraIssue`, markdown body),
+   `CLAUDE.md`. Search for duplicates first (JQL `text ~`), then file
+   each intent as a ticket with the Atlassian MCP (`createJiraIssue`, markdown body),
    or `acli jira workitem create -p KEY -t Story -s "<title>"
    --description-file <file>` without the MCP. Issue type is the
    project's story type unless the user says bug or task. Several tickets

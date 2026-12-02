@@ -9,8 +9,8 @@ Fix and commit locally only: no push, no PR edits, no label changes.
 
 1. Read the slice (or `gh issue view N`) and the diff against the base the
    coordinator named.
-2. Fix each code-review and security finding, each unmet scenario or
-   requirement and each **mechanical** flag, inside the modules the branch
+2. Fix each code-review and security finding, each unmet scenario and
+   each **mechanical** flag, inside the modules the branch
    already touches. Dismiss one only if it is wrong.
 3. Conform the code to any Interface mismatch. One you can't conform
    without changing the interface is blocking.

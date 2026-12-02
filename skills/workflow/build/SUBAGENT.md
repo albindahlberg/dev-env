@@ -38,7 +38,7 @@ and runs the reviews.
      Cover every `## Tests` scenario your slice names, with as many tests as it
      takes, and add whatever else the implementation needs. A scenario
      that turns out wrong takes the blocked path when fixing it changes
-     what the ticket asks for; otherwise refine or drop it and return it
+     what the intent asks for; otherwise refine or drop it and return it
      for the PR's Notes, with why. Each test pins one behaviour a caller
      relies on, using the real implementation behind the interface; a
      fake stands in only for a dependency the module doesn't own
