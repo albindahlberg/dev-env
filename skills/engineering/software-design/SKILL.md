@@ -26,12 +26,16 @@ Use these terms exactly; each names one thing.
 - **Owner**: the module that owns a concern. Each concern has one.
 - **Deep**: a small interface over a lot of functionality. **Shallow**: an
   interface about as complex as what sits behind it.
+- **Seam**: where a module's interface sits, the place behaviour can be
+  swapped without editing there. Where it goes is its own decision.
+- **Adapter**: a concrete thing that satisfies an interface at a seam.
+  One adapter means a hypothetical seam; two mean a real one.
 - **Locality**: a change to a concern lands in its owner alone. The goal
   every rule here serves.
 - **Leak**: a concern's details (a format, a constant, a call order, a
   rule) known outside its owner, so a change to it lands there too.
 - **The change test**: name the likely changes to a concern (from the
-  spec, the intent's later items, the repo's history). Each touches only
+  spec, the ticket's out-of-scope items, the repo's history). Each touches only
   the owner; one that touches more means the concern leaked or was split
   too fine.
 - **The deletion test**: imagine deleting a module. If the complexity
@@ -47,7 +51,7 @@ Pick the branch for the work in hand:
 
 ## Steps
 
-When the work comes with a pinned interface (a spec's `## Interface`),
+When the work comes with a pinned interface (a spec slice's Interface section),
 build behind it exactly; one that turns out wrong goes back to the plan
 rather than being redrawn mid-build.
 
