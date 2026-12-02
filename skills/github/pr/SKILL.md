@@ -15,7 +15,7 @@ Never open or edit a PR with an unprefixed title.
 
 Body: when `.pr_agent.toml` exists in the repo root, PR-Agent writes the
 description; write only what the template asks for that it can't know
-(the intent's link, Notes) and leave the rest.
+(the `Jira:` line, Notes) and leave the rest.
 
 Otherwise, use the repo's PR template if there is one
 (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`,
@@ -31,7 +31,7 @@ under `## Notes` at the end, or in the template's closest section.
 
 Rules:
 - no empty sections
-- link the work: `Closes #123` for a GitHub issue, the Jira key for an
-  intent
+- link the work: `Closes #123` for a GitHub issue; for a Jira intent, a
+  first body line `Jira: [KAI-123](<ticket url>)`
 - don't restate the diff or list files the PR UI already shows
 - end with the attribution line required by the session, if any
