@@ -1,15 +1,16 @@
 ---
 name: build
-description: 'Build an intent's spec as a PR stack, one PR per slice, or implement GitHub issues in parallel, each in its own worktree with a draft PR. Use when asked to implement, build, fix, or pick up an intent's Jira key or issue numbers (e.g. "build KAI-123", "build #45 and #46").'
+description: 'Build the spec appended to a Jira intent as a PR stack, one PR per slice, or implement GitHub issues in parallel, each in its own worktree with a draft PR. Use when asked to implement, build, fix, or pick up a Jira key or issue numbers (e.g. "build KAI-123", "build #45 and #46").'
 ---
 
 # Build
 
-Two inputs:
+An **intent** describes a problem and lives in a Jira ticket's
+description; a **spec** is a technical solution to it, appended below the
+intent by `spec`. Two inputs:
 
-- **A Jira key** (`KAI-123`) whose description holds an intent and the
-  spec `spec` appended below it: built as one PR stack, see
-  **Stack mode**.
+- **A Jira key** (`KAI-123`) whose description holds an intent and its
+  spec: built as one PR stack, see **Stack mode**.
 - **GitHub issue numbers**: one subagent per issue, in parallel, see
   **Issue mode**.
 
@@ -33,7 +34,7 @@ plus, in Stack mode:
 ```
 Spec: <path to .scratch/<KEY>/spec.md>
 Slices: <path to .scratch/<KEY>/slices.md>, slice <n>/<m>
-Intent: <KEY>
+Intent: <Jira key>
 Stack worktree: <path>
 Top branch: <branch>
 ```
