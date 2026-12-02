@@ -90,7 +90,10 @@ Jira operations go through the Atlassian MCP. `getJiraIssue` and
 3. **Write** - once the tree is empty, write `.scratch/<KEY>/spec.md` in
    English, whatever the intent's language. Size it to the change: a
    reviewer reads it in a minute or two, so every line earns its place
-   and a section with nothing new is dropped. Headings are exactly these,
+   and a section with nothing new is dropped. Write plainly: short
+   sentences, the words a colleague uses for the feature, no library
+   internals or version numbers unless they are the risk. A small change
+   fits in about 150 words outside code blocks. Headings are exactly these,
    in English and in this order, since `build` and reviewers find sections
    by them; only `## Solution` is required:
 
@@ -113,8 +116,9 @@ Jira operations go through the Atlassian MCP. `getJiraIssue` and
      step. A decision that meets domain-modeling's ADR bar is a
      `### ADR: <title>` subsection in its ADR format; new or changed terms
      go in a `### Glossary` subsection in its glossary format.
-   - **Interface** - a `diff` of the signatures and call sites the change
-     adds or alters, each labelled with its file. Only when the change
+   - **Interface** - a `diff` of the signatures, props and types the
+     change adds or alters, each labelled with its file: what callers see,
+     never function bodies or handler logic. Only when the change
      adds a module or moves a boundary: the owning module, its concern,
      its allowed importers and the interfaces tests go through, from
      `software-design`'s Planning step 4.
