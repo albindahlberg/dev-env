@@ -8,7 +8,7 @@ Excluded (machine-local / secret): `config.toml.bak-*`, `history.jsonl`,
 
 `skills/` holds only symlinks into `../skills/<category>/<name>` (shared with
 `claude/`, see `../AGENTS.md`) — `git/` (commit, worktree),
-`github/` (pr, issue, gh-stack), `workflow/` (skewer, skewer-w-docs, intent, spec, build, show-me, herdr), `writing/` (unslop).
+`github/` (pr, issue, gh-stack), `workflow/` (intent, spec, build, show-me, herdr), `writing/` (unslop).
 The category is a repo-side grouping only; the
 symlinks here stay flat.
 
