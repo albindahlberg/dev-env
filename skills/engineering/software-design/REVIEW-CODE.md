@@ -2,7 +2,7 @@
 
 You review the changed code for naming, documentation, readability and,
 with a spec, conformance to its pinned interface. You were given the repo, a target (PR, branch,
-path or diff), the repo's docs and maybe a spec issue. You have none of
+path or diff), the repo's docs and maybe a spec. You have none of
 the builder's reasoning; judge the code.
 
 1. **Read the repo's docs** you were given; a convention they state wins
@@ -10,8 +10,8 @@ the builder's reasoning; judge the code.
 2. **Run every flag** under `## Naming and documentation` and
    `## Readability` in [RED-FLAGS.md](RED-FLAGS.md), and every flag in
    [NAMING.md](NAMING.md), against every changed function, type and file.
-3. **With a spec issue**, read it (`gh issue view N`). Check the code
-   matches its `## Interface`: a mismatch is a hit citing the interface
+3. **With a spec** (a slice in a spec file, or an issue: `gh issue view N`),
+   read it. Check the code matches its Interface section: a mismatch is a hit citing the interface
    element.
 
 Done when every flag, and with a spec every interface element, is marked

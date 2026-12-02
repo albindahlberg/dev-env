@@ -5,7 +5,7 @@ change touches lives in one module, so a change to it lands in one place
 (see [SKILL.md](SKILL.md)). Assume each concern has leaked or been split
 too fine until you have checked it. You were
 given the repo, a target (PR, branch, path or diff), the repo's docs and
-maybe a spec issue. You have none of the builder's reasoning; judge the
+maybe a spec. You have none of the builder's reasoning; judge the
 code.
 
 1. **Read the repo's rules.** The repo docs you were given, plus any
@@ -17,7 +17,7 @@ code.
    what it imports, and who imports it. A change can fit neatly into a
    module that is already the wrong shape; judge the module, not only
    the diff. Done when you can state each touched module's concern in one
-   sentence, taken from the spec's `## Interface` when it pins one. A
+   sentence, taken from the spec's Interface section when it pins one. A
    module whose concern you can't state in one sentence is a hit.
 3. **Run the change and deletion tests** from [SKILL.md](SKILL.md) on
    each touched module. Every caller, config or doc outside the owner that

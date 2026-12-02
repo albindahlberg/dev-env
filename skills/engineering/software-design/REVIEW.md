@@ -24,7 +24,7 @@ reasoning that produced it.
    Repo: <path>
    Target: <diff target>
    Repo docs: <paths to AGENTS.md / CLAUDE.md, ADRs, review guides>
-   Spec issue: #<N>   (only when the work has one)
+   Spec: <spec file and slice, or issue #N>   (only when the work has one)
    ```
 3. **Report** the hits, mechanical first, then judgement. Boundary-lint
    proposals go last, as questions for the user. Posted to a PR, hits
